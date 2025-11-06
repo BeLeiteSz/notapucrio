@@ -11,19 +11,19 @@ const WEIGHTS = {
   },
   2: {
     portugues: 2.5,
-    ingles: 1.0,
-    humanas: 2.0,
+    ingles: 0.5,
+    humanas: 2.5,
     natureza: 1.0,
-    matematica: 3.0,
-    redacao: 2.0
+    matematica: 1.0,
+    redacao: 2.5
   },
   3: {
     portugues: 2.5,
     ingles: 0.5,
     humanas: 1.5,
-    natureza: 2.5,
+    natureza: 1.0,
     matematica: 2.5,
-    redacao: 2.5
+    redacao: 2.0
   },
   4: {
     portugues: 2.0,

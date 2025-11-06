@@ -43,19 +43,19 @@ export default function CalculadoraVestibularPUC() {
     } else if (grupo === 2) {
       soma =
         n.portugues * 2.5 +
-        n.ingles * 1.0 +
-        n.humanas * 2.0 +
+        n.ingles * 0.5 +
+        n.humanas * 2.5 +
         n.natureza * 1.0 +
-        n.matematica * 3.0 +
-        n.redacao * 2.0;
+        n.matematica * 1.0 +
+        n.redacao * 2.5;
     } else if (grupo === 3) {
       soma =
         n.portugues * 2.5 +
         n.ingles * 0.5 +
         n.humanas * 1.5 +
-        n.natureza * 2.5 +
+        n.natureza * 1.0 +
         n.matematica * 2.5 +
-        n.redacao * 2.5;
+        n.redacao * 2.0;
     } else if (grupo === 4) {
       soma =
         n.portugues * 2.0 +
