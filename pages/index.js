@@ -89,10 +89,31 @@ export default function Home() {
         <header className='header'>
           <h1>Calculadora Vestibular PUC-Rio</h1>
           <div>
-            <label className='switch'>
-              <input type='checkbox' checked={dark} onChange={e=>setDark(e.target.checked)} />
-              <span className='slider' />
-            </label>
+<button
+  onClick={() => {
+    setDark(!dark);
+    // atualiza a classe no html para que estilos dark/light funcionem
+    if (!dark) document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  }}
+  aria-pressed={dark}
+  aria-label={dark ? "Modo escuro" : "Modo claro"}
+  className="theme-circle-btn"
+>
+  {dark ? (
+    /* Sol contornado branco (quando está dark) */
+    <svg viewBox="0 0 24 24" className="theme-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+    </svg>
+  ) : (
+    /* Lua contornada preta (quando está light) */
+    <svg viewBox="0 0 24 24" className="theme-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  )}
+</button>
+
           </div>
         </header>
 
@@ -153,7 +174,7 @@ export default function Home() {
           )}
 
           <footer className='foot'>
-            <small>Pesos aplicados conforme tabela da PUC-Rio. Ajuste a normalização no código se desejar escala exata 0–100.</small>
+            <small>Pesos aplicados conforme tabela da do Manual do Candidato PUC-Rio 2026</small>
           </footer>
         </main>
       </div>

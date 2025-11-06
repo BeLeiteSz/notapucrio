@@ -1,2 +1,51 @@
 /* Minimal reset */
 html,body,#__next { height: 100%; margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto; }
+
+/* botão circular do tema */
+.theme-circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  background: transparent;        /* será substituído pelas variáveis abaixo */
+  border: none;
+  cursor: pointer;
+  transition: background 210ms ease, transform 160ms ease;
+  box-shadow: none;
+}
+
+/* ícone dentro do botão */
+.theme-circle-btn .theme-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* LIGHT: botão com mesma cor do fundo (aparente 'invisível'), ícone preto */
+:root .theme-circle-btn {
+  background-color: transparent; /* opcional: usa o fundo da página */
+  color: #111; /* icon color (black) in light mode */
+}
+
+/* DARK: quando a classe .dark está no html, muda a aparência do botão */
+:root.dark .theme-circle-btn {
+  /* botão toma a cor do fundo escuro (pode ajustar se quiser um destaque) */
+  background-color: transparent; /* mantém \"invisível\" — ícone será branco */
+  color: #fff; /* icon color (white) in dark mode */
+}
+
+/* foco acessível */
+.theme-circle-btn:focus {
+  outline: 3px solid rgba(99,102,241,0.18);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+/* opcional: leve escala ao clicar */
+.theme-circle-btn:active {
+  transform: scale(0.96);
+}

@@ -76,11 +76,16 @@ export default function CalculadoraVestibularPUC() {
       <div className="flex justify-between w-full max-w-md mb-4">
         <h1 className="text-2xl font-bold">Calculadora Vestibular PUC-Rio</h1>
         <button
-          onClick={() => setDarkMode(!darkMode)}
-          className="px-3 py-1 border rounded"
-        >
-          {darkMode ? '☀️ Claro' : '🌙 Escuro'}
-        </button>
+  onClick={toggleTheme}
+  className="absolute top-4 right-4 p-2 rounded-full bg-gray-200 dark:bg-gray-700 transition-all hover:scale-105"
+  aria-label="Alternar modo claro/escuro"
+>
+  {theme === "light" ? (
+    <span role="img" aria-label="Lua" className="text-xl">🌙</span>
+  ) : (
+    <span role="img" aria-label="Sol" className="text-xl">🌞</span>
+  )}
+</button>
       </div>
 
       <div className="bg-white dark:bg-gray-800 shadow-lg rounded-2xl p-6 w-full max-w-md">
